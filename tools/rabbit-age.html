@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rabbit Age Calculator — Convert Rabbit Years to Human Years | PetsCalc</title>
+<meta name="description" content="Convert your rabbit's age to human years and check their life stage. Average rabbit lifespan 8–12 years.">
+<link rel="canonical" href="https://www.petscalc.com/tools/rabbit-age.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#smallpets">Small Pets</a><span class="bc-sep">›</span><span>Rabbit Age Calculator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner"><div class="tool-header__badge">🐰 Small Pet Calculator</div><h1>Rabbit Age Calculator</h1><p>How old is your rabbit in human years? Convert rabbit age and learn about life stages.</p></div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">🐰 Rabbit Age in Human Years</div>
+<div class="form-grid">
+<div class="field"><label>Rabbit's Age (years)</label><input type="number" id="ra" value="2" min="0" max="15" step="0.5"></div>
+<div class="field"><label>Breed Size</label><select id="rb"><option value="small">Small (Netherlands Dwarf etc.)</option><option value="medium" selected>Medium (Dutch, Rex)</option><option value="large">Large (Flemish Giant etc.)</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcRabbit()">Calculate</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Human Age Equivalent</div>
+<div class="result-box__main" id="rabMain">—</div>
+<div class="result-box__sub" id="rabSub"></div>
+<div class="results-grid" id="rabGrid" style="margin-top:16px;"></div>
+</div></div>
+<a href="https://www.chewy.com/b/rabbits-3530?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛒 Shop Rabbit Food & Supplies on Chewy</strong>Free shipping on orders over $49.</div><span class="affiliate-banner__btn">Shop Chewy →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>Rabbit Life Stages</h2><p>Young (0–1): equivalent to teenager. Adult (1–5): equivalent to 20s-40s. Mature (5–8): equivalent to 50s-60s. Senior (8+): equivalent to 70s and beyond. Smaller breeds tend to live longer (up to 12+ years) while giant breeds may only reach 5–7 years.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/guinea-pig-feeding.html" class="related-link"><span>🥦</span>Guinea Pig Feeding</a><a href="/tools/annual-pet-cost.html" class="related-link"><span>📊</span>Annual Pet Cost</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+function calcRabbit(){const y=+document.getElementById("ra").value;const sz=document.getElementById("rb").value;const bases={small:[10,12],medium:[8,10],large:[5,7]};const[lo,hi]=bases[sz];let h;if(y<=1)h=y*18;else if(y<=2)h=18+(y-1)*8;else h=26+(y-2)*5;h=Math.round(h);const stage=h<20?"🐰 Young":h<40?"💪 Adult":h<65?"🦳 Mature":"👴 Senior";document.getElementById("rabMain").textContent=h+" human years";document.getElementById("rabSub").textContent=stage+" · Expected lifespan: "+lo+"–"+hi+" years";document.getElementById("rabGrid").innerHTML=`<div class="result-item"><span class="result-item__val">${y}</span><span class="result-item__label">Rabbit Years</span></div><div class="result-item"><span class="result-item__val">${h}</span><span class="result-item__label">Human Years</span></div><div class="result-item"><span class="result-item__val">${lo}–${hi} yrs</span><span class="result-item__label">Lifespan Range</span></div>`;showResult("result");}
+</script>
+</body></html>

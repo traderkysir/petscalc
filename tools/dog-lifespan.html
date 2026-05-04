@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dog Lifespan Estimator — Life Expectancy by Breed | PetsCalc</title>
+<meta name="description" content="Estimate your dog's life expectancy based on breed size and health factors.">
+<link rel="canonical" href="https://www.petscalc.com/tools/dog-lifespan.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#dogs">Dogs</a><span class="bc-sep">›</span><span>Dog Lifespan Estimator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner"><div class="tool-header__badge">🐕 Dog Calculator</div><h1>Dog Lifespan Estimator</h1><p>How long do dogs live? Estimate your dog's life expectancy based on breed size.</p></div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">⏳ Estimate Life Expectancy</div>
+<div class="form-grid">
+<div class="field"><label>Breed Size</label><select id="sz"><option value="tiny">Toy/Tiny (Chihuahua etc.)</option><option value="small">Small (Beagle, Shih Tzu)</option><option value="medium" selected>Medium (Cocker, Lab mix)</option><option value="large">Large (Lab, Golden)</option><option value="giant">Giant (Great Dane, Mastiff)</option></select></div>
+<div class="field"><label>Dog's Current Age (years)</label><input type="number" id="age" value="3" min="0" max="20" step="0.5"></div>
+<div class="field"><label>Overall Health</label><select id="health"><option value="-1">Some health issues</option><option value="0" selected>Normal/healthy</option><option value="1">Very healthy/active</option></select></div>
+<div class="field"><label>Neutered/Spayed?</label><select id="neut"><option value="0.5">Yes (+0.5 years avg)</option><option value="0">No</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcLifespan()">Estimate Lifespan</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Estimated Lifespan</div>
+<div class="result-box__main" id="lsMain">—</div>
+<div class="result-box__sub" id="lsSub"></div>
+<div class="results-grid" id="lsGrid" style="margin-top:16px;"></div>
+</div></div>
+<a href="https://www.healthypaws.com/?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner affiliate-banner--insurance" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛡️ Get a Free Pet Insurance Quote</strong>Healthy Paws covers 90% of vet bills with no annual limits.</div><span class="affiliate-banner__btn">Get Free Quote →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>Why Do Small Dogs Live Longer?</h2><p>The inverse relationship between body size and lifespan in dogs is well-documented. Giant breeds age faster at the cellular level — a Great Dane at 7 is elderly; a Chihuahua at 7 is middle-aged. The largest breeds average just 7–10 years while toy breeds regularly reach 14–18 years.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/dog-age.html" class="related-link"><span>🐕</span>Dog Age Calculator</a><a href="/tools/pet-insurance.html" class="related-link"><span>🛡️</span>Pet Insurance</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+const LS={tiny:[15,18],small:[13,16],medium:[11,14],large:[10,12],giant:[7,10]};
+function calcLifespan(){const sz=document.getElementById("sz").value;const age=+document.getElementById("age").value;const health=+document.getElementById("health").value;const neut=+document.getElementById("neut").value;const [lo,hi]=LS[sz];const mid=(lo+hi)/2+health+neut;const rem=Math.max(0,mid-age);document.getElementById("lsMain").textContent=lo+"–"+(hi+Math.round(neut))+" years";document.getElementById("lsSub").textContent="Estimated "+rem.toFixed(1)+" years remaining · Currently age "+age;document.getElementById("lsGrid").innerHTML=`<div class="result-item"><span class="result-item__val">${lo}–${hi+Math.round(neut)} yrs</span><span class="result-item__label">Lifespan Range</span></div><div class="result-item"><span class="result-item__val">${rem.toFixed(1)} yrs</span><span class="result-item__label">Est. Remaining</span></div>`;showResult("result");}
+</script>
+</body></html>

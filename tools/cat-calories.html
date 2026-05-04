@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cat Calorie Calculator — Daily Energy Requirements | PetsCalc</title>
+<meta name="description" content="Calculate your cat's daily caloric needs using the RER formula. Adjusts for neuter status, life stage, and activity.">
+<link rel="canonical" href="https://www.petscalc.com/tools/cat-calories.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#cats">Cats</a><span class="bc-sep">›</span><span>Cat Calorie Calculator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner"><div class="tool-header__badge">🐈 Cat Calculator</div><h1>Cat Calorie Calculator</h1><p>Find your cat's daily caloric requirements using the veterinary RER formula.</p></div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">🔥 Calculate Cat Calories</div>
+<div class="form-grid">
+<div class="field"><label>Weight (lbs)</label><input type="number" id="wt" value="10" min="1" max="30"></div>
+<div class="field"><label>Status</label><select id="st">
+<option value="2.5">Kitten under 4 months</option>
+<option value="2.0">Kitten 4–12 months</option>
+<option value="1.4">Intact adult</option>
+<option value="1.2" selected>Neutered adult</option>
+<option value="1.0">Inactive/obese-prone</option>
+<option value="0.8">Weight loss</option>
+<option value="1.1">Senior (11+)</option>
+<option value="3.0">Pregnant (late)</option>
+<option value="4.5">Nursing</option>
+</select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcCatCal()">Calculate</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Daily Calories</div>
+<div class="result-box__main" id="ccMain">—</div>
+<div class="result-box__sub" id="ccSub"></div>
+<div class="results-grid" id="ccGrid" style="margin-top:16px;"></div>
+</div></div>
+<a href="https://www.chewy.com/b/food-cat-332?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛒 Shop Cat Food on Chewy</strong>Free shipping on orders over $49. Auto-Ship saves 35%.</div><span class="affiliate-banner__btn">Shop Chewy →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>Cat Calorie Needs</h2><p>The base calculation is RER = 70 × (body weight kg)^0.75. A typical 10 lb neutered adult cat needs approximately 180–220 kcal/day. Overfeeding by even 10% daily leads to significant weight gain over time — measure portions rather than free-feeding.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/cat-feeding.html" class="related-link"><span>🍽️</span>Cat Feeding</a><a href="/tools/cat-water.html" class="related-link"><span>💧</span>Water Intake</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+function calcCatCal(){const kg=+document.getElementById("wt").value*0.453592;const st=+document.getElementById("st").value;const RER=70*Math.pow(kg,0.75);const daily=Math.round(RER*st);document.getElementById("ccMain").textContent=daily+" kcal/day";document.getElementById("ccSub").textContent="RER: "+Math.round(RER)+" kcal · Factor: "+st+"×";document.getElementById("ccGrid").innerHTML=`<div class="result-item"><span class="result-item__val">${daily}</span><span class="result-item__label">Daily kcal</span></div><div class="result-item"><span class="result-item__val">${Math.round(RER)}</span><span class="result-item__label">Base RER</span></div><div class="result-item"><span class="result-item__val">${Math.round(daily/2)}</span><span class="result-item__label">Per Meal (2x)</span></div>`;showResult("result");}
+</script>
+</body></html>

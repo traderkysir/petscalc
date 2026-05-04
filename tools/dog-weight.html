@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dog Ideal Weight Calculator — Healthy Weight by Breed Size | PetsCalc</title>
+<meta name="description" content="Check if your dog is at a healthy weight. Find ideal weight range by breed size and body condition score.">
+<link rel="canonical" href="https://www.petscalc.com/tools/dog-weight.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#dogs">Dogs</a><span class="bc-sep">›</span><span>Dog Ideal Weight Calculator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner">
+<div class="tool-header__badge">🐕 Dog Calculator</div>
+<h1>Dog Ideal Weight Calculator</h1>
+<p>Is your dog at a healthy weight? Find the ideal weight range for your dog's breed size.</p>
+</div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">⚖️ Check Ideal Weight</div>
+<div class="form-grid">
+<div class="field"><label>Current Weight (lbs)</label><input type="number" id="weight" value="30" min="1" max="200"></div>
+<div class="field"><label>Breed Size</label><select id="size">
+<option value="tiny">Toy/Tiny (Chihuahua, Yorkie)</option>
+<option value="small">Small (Beagle, Shih Tzu)</option>
+<option value="medium" selected>Medium (Cocker, Border Collie)</option>
+<option value="large">Large (Lab, Golden, Husky)</option>
+<option value="giant">Giant (Great Dane, Mastiff)</option>
+</select></div>
+<div class="field"><label>Body Condition Score (1–9)</label><select id="bcs">
+<option value="1">1–2: Emaciated/Very thin</option>
+<option value="3">3: Thin</option>
+<option value="4">4: Underweight</option>
+<option value="5" selected>5: Ideal</option>
+<option value="6">6: Overweight</option>
+<option value="7">7: Heavy</option>
+<option value="8">8–9: Obese</option>
+</select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcWeight()">Check Weight</button><button class="btn btn--secondary" onclick="resetWeight()">Reset</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Weight Status</div>
+<div class="result-box__main" id="wtMain">—</div>
+<div class="result-box__sub" id="wtSub"></div>
+<div class="results-grid" id="wtGrid" style="margin-top:16px;"></div>
+</div>
+</div>
+<a href="https://www.chewy.com/b/weight-management-2985?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛒 Shop Weight Management Dog Food on Chewy</strong>Free shipping on orders over $49. Auto-Ship saves an extra 35%.</div><span class="affiliate-banner__btn">Shop Chewy →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>Understanding Dog Body Condition Score</h2><p>The BCS scale runs from 1 (emaciated) to 9 (obese), with 4–5 being ideal. At an ideal weight, you should be able to feel your dog's ribs without pressing hard, and see a slight waist tuck when viewed from above.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/dog-feeding.html" class="related-link"><span>🍽️</span>Dog Feeding Calculator</a><a href="/tools/dog-calories.html" class="related-link"><span>🔥</span>Dog Calorie Calculator</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+const RANGES = {tiny:[2,6],small:[10,25],medium:[25,55],large:[55,90],giant:[90,200]};
+function calcWeight() {
+  const w = +document.getElementById('weight').value;
+  const size = document.getElementById('size').value;
+  const bcs = +document.getElementById('bcs').value;
+  const [lo, hi] = RANGES[size];
+  const mid = (lo+hi)/2;
+  let status, color;
+  if (bcs <= 3) { status='⚠️ Underweight'; color='var(--primary)'; }
+  else if (bcs <= 5) { status='✅ Healthy Weight'; color='var(--green)'; }
+  else if (bcs <= 6) { status='⚠️ Overweight'; color='var(--accent)'; }
+  else { status='❗ Obese'; color='var(--red)'; }
+  const targetAdj = bcs > 5 ? w * 0.85 : bcs < 4 ? w * 1.15 : w;
+  document.getElementById('wtMain').textContent = status;
+  document.getElementById('wtMain').style.color = color;
+  document.getElementById('wtSub').textContent = `BCS: ${bcs}/9 · Current: ${w} lbs · Ideal range: ${lo}–${hi} lbs`;
+  document.getElementById('wtGrid').innerHTML = `
+    <div class="result-item"><span class="result-item__val">${w} lbs</span><span class="result-item__label">Current Weight</span></div>
+    <div class="result-item"><span class="result-item__val">${lo}–${hi} lbs</span><span class="result-item__label">Breed Range</span></div>
+    <div class="result-item"><span class="result-item__val" style="color:${color}">${status.replace(/[^a-zA-Z ]/g,'').trim()}</span><span class="result-item__label">Status</span></div>
+    <div class="result-item"><span class="result-item__val">${bcs === 5 ? 'None' : Math.abs(w-targetAdj).toFixed(1)+' lbs'}</span><span class="result-item__label">${bcs>5?'To Lose':bcs<4?'To Gain':'On Target'}</span></div>`;
+  showResult('result');
+}
+function resetWeight() { hideResult('result'); }
+</script>
+</body></html>

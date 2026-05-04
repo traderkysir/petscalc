@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dog Calorie Calculator — Daily Energy Requirements | PetsCalc</title>
+<meta name="description" content="Calculate your dog's daily caloric needs using the RER formula. Based on weight, life stage, activity, and neuter status.">
+<link rel="canonical" href="https://www.petscalc.com/tools/dog-calories.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#dogs">Dogs</a><span class="bc-sep">›</span><span>Dog Calorie Calculator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner">
+<div class="tool-header__badge">🐕 Dog Calculator</div>
+<h1>Dog Calorie Calculator</h1>
+<p>Find your dog's daily caloric needs using the veterinary RER formula. Adjust for life stage, activity, and neuter status.</p>
+</div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card">
+<div class="calc-card__title">🔥 Calculate Daily Calories</div>
+<div class="form-grid">
+<div class="field"><label>Dog's Weight (lbs)</label><input type="number" id="weight" value="30" min="1" max="200"></div>
+<div class="field"><label>Life Stage</label><select id="stage">
+<option value="1.0">Puppy (4–14 months)</option>
+<option value="3.0">Young puppy (under 4 months)</option>
+<option value="1.6" selected>Adult intact</option>
+<option value="1.4">Adult neutered/spayed</option>
+<option value="1.2">Senior (7+ years)</option>
+<option value="3.0">Pregnant (last 3rd)</option>
+<option value="4.8">Nursing (peak lactation)</option>
+<option value="0.8">Weight loss</option>
+</select></div>
+<div class="field"><label>Activity Level</label><select id="activity">
+<option value="0.9">Light (mostly resting)</option>
+<option value="1.0" selected>Moderate (daily walks)</option>
+<option value="1.25">Active (runs daily)</option>
+<option value="1.5">Very active (working/sport)</option>
+</select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcCals()">Calculate Calories</button><button class="btn btn--secondary" onclick="resetCals()">Reset</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Daily Caloric Need</div>
+<div class="result-box__main" id="calMain">—</div>
+<div class="result-box__sub" id="calSub"></div>
+<div class="results-grid" id="calGrid" style="margin-top:16px;"></div>
+</div>
+</div>
+<a href="https://www.chewy.com/b/dry-food-294?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner" style="text-decoration:none;display:flex;">
+<div class="affiliate-banner__text"><strong>🛒 Find the Right Dog Food on Chewy</strong>Filter by calorie density, life stage, and breed size.</div>
+<span class="affiliate-banner__btn">Shop Chewy →</span>
+</a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content">
+<h2>How Dog Calorie Needs Are Calculated</h2>
+<p>Veterinarians use the Resting Energy Requirement (RER) formula: <strong>RER = 70 × (body weight in kg)^0.75</strong>. This is then multiplied by a life stage factor. A healthy adult dog at moderate activity needs about 1.6× RER per day.</p>
+</div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list">
+<a href="/tools/dog-feeding.html" class="related-link"><span>🍽️</span>Dog Feeding Calculator</a>
+<a href="/tools/dog-weight.html" class="related-link"><span>⚖️</span>Ideal Weight</a>
+</div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+function calcCals() {
+  const kg = +document.getElementById('weight').value * 0.453592;
+  const stage = +document.getElementById('stage').value;
+  const activity = +document.getElementById('activity').value;
+  const RER = 70 * Math.pow(kg, 0.75);
+  const daily = Math.round(RER * stage * activity);
+  document.getElementById('calMain').textContent = fmt(daily,0) + ' kcal/day';
+  document.getElementById('calSub').textContent = `RER: ${fmt(RER,0)} kcal · Factor: ${(stage*activity).toFixed(2)}×`;
+  document.getElementById('calGrid').innerHTML = `
+    <div class="result-item"><span class="result-item__val">${fmt(daily,0)}</span><span class="result-item__label">Daily kcal</span></div>
+    <div class="result-item"><span class="result-item__val">${fmt(RER,0)}</span><span class="result-item__label">RER (base)</span></div>
+    <div class="result-item"><span class="result-item__val">${fmt(daily/2,0)}</span><span class="result-item__label">Per Meal (2x)</span></div>
+    <div class="result-item"><span class="result-item__val">${fmt(daily*7,0)}</span><span class="result-item__label">Weekly kcal</span></div>`;
+  showResult('result');
+}
+function resetCals() { hideResult('result'); }
+</script>
+</body></html>

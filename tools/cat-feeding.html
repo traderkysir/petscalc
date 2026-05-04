@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cat Feeding Calculator — Daily Food Portions | PetsCalc</title>
+<meta name="description" content="Calculate daily cat food portions for wet, dry, or mixed diets based on weight, age, and activity.">
+<link rel="canonical" href="https://www.petscalc.com/tools/cat-feeding.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#cats">Cats</a><span class="bc-sep">›</span><span>Cat Feeding Calculator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner"><div class="tool-header__badge">🐈 Cat Calculator</div><h1>Cat Feeding Calculator</h1><p>How much should I feed my cat? Get daily portions for wet, dry, or mixed diets based on weight and life stage.</p></div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">🍽️ Daily Cat Food Portions</div>
+<div class="form-grid">
+<div class="field"><label>Cat's Weight (lbs)</label><input type="number" id="wt" value="10" min="1" max="30"></div>
+<div class="field"><label>Life Stage</label><select id="stage"><option value="kitten">Kitten (under 1 year)</option><option value="adult" selected>Adult (1–10 years)</option><option value="senior">Senior (11+ years)</option></select></div>
+<div class="field"><label>Body Condition</label><select id="bcs"><option value="0.8">Needs to lose weight</option><option value="1.0" selected>Healthy weight</option><option value="1.2">Needs to gain</option></select></div>
+<div class="field"><label>Neutered/Spayed?</label><select id="neut"><option value="0.85">Yes</option><option value="1.0">No</option></select></div>
+<div class="field"><label>Food Type</label><select id="food"><option value="dry">Dry only (400 kcal/cup)</option><option value="wet">Wet only (100 kcal/3oz can)</option><option value="mixed">Mixed (50/50)</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcCatFeed()">Calculate Portions</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Daily Feeding Amount</div>
+<div class="result-box__main" id="cfMain">—</div>
+<div class="result-box__sub" id="cfSub"></div>
+<div class="results-grid" id="cfGrid" style="margin-top:16px;"></div>
+</div></div>
+<a href="https://www.chewy.com/b/food-cat-332?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛒 Shop Cat Food on Chewy</strong>Free shipping on orders over $49. Auto-Ship saves 35%.</div><span class="affiliate-banner__btn">Shop Chewy →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>Cat Feeding Tips</h2><p>Cats do best with multiple small meals (2–3 per day) rather than free-feeding, which leads to obesity. Wet food provides hydration and is especially beneficial for cats prone to urinary issues. A healthy adult cat needs about 20 calories per pound of body weight.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/cat-calories.html" class="related-link"><span>🔥</span>Calorie Calculator</a><a href="/tools/cat-water.html" class="related-link"><span>💧</span>Water Intake</a><a href="/tools/cat-food-cost.html" class="related-link"><span>💰</span>Food Cost</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+function calcCatFeed(){const lbs=+document.getElementById("wt").value;const kg=lbs*0.453592;const stage=document.getElementById("stage").value;const bcs=+document.getElementById("bcs").value;const neut=+document.getElementById("neut").value;const food=document.getElementById("food").value;const RER=70*Math.pow(kg,0.75);const factors={kitten:2.5,adult:1.2,senior:1.1};const daily=RER*factors[stage]*bcs*neut;let result="";if(food==="dry"){const cups=daily/400;result=cups.toFixed(2)+" cups/day";}else if(food==="wet"){const cans=daily/100;result=cans.toFixed(1)+" 3oz cans/day";}else{result=(daily/2/400).toFixed(2)+" cups + "+(daily/2/100).toFixed(1)+" cans/day";}document.getElementById("cfMain").textContent=result;document.getElementById("cfSub").textContent=Math.round(daily)+" kcal/day needed";document.getElementById("cfGrid").innerHTML=`<div class="result-item"><span class="result-item__val">${Math.round(daily)}</span><span class="result-item__label">Daily kcal</span></div><div class="result-item"><span class="result-item__val">${Math.round(daily/2)}</span><span class="result-item__label">Per Meal (2x)</span></div>`;showResult("result");}
+</script>
+</body></html>

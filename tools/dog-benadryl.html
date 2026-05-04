@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dog Benadryl Dosage Calculator — Diphenhydramine by Weight | PetsCalc</title>
+<meta name="description" content="Calculate safe Benadryl dose for your dog by weight. Always consult your vet first.">
+<link rel="canonical" href="https://www.petscalc.com/tools/dog-benadryl.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#dogs">Dogs</a><span class="bc-sep">›</span><span>Dog Benadryl Dosage Calculator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner"><div class="tool-header__badge">🐕 Dog Calculator</div><h1>Dog Benadryl Dosage Calculator</h1><p>Standard diphenhydramine dosage reference by dog weight. Always consult your veterinarian before giving any medication.</p></div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">💊 Dosage by Weight</div>
+<div class="info-tip"><span>⚠️</span><div><strong>Consult your vet first.</strong> Use plain diphenhydramine only — never formulas with pseudoephedrine or xylitol.</div></div>
+<div class="form-grid" style="margin-top:16px;">
+<div class="field"><label>Dog Weight (lbs)</label><input type="number" id="wt" value="30" min="1" max="200"></div>
+<div class="field"><label>Tablet Strength</label><select id="str"><option value="25" selected>25 mg</option><option value="50">50 mg</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcBen()">Calculate Dose</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Dose</div>
+<div class="result-box__main" id="bMain">—</div>
+<div class="result-box__sub" id="bSub"></div>
+<div class="results-grid" id="bGrid" style="margin-top:16px;"></div>
+</div></div>
+<a href="https://www.healthypaws.com/?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner affiliate-banner--insurance" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛡️ Get a Free Pet Insurance Quote</strong>Healthy Paws covers 90% of vet bills with no annual limits.</div><span class="affiliate-banner__btn">Get Free Quote →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>When Is Benadryl Used for Dogs?</h2><p>For allergic reactions, mild anxiety, or motion sickness. Standard dose: 1 mg/lb, up to 3x daily. Never use Benadryl-D (contains pseudoephedrine) or liquid formulas with xylitol — both are toxic to dogs.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/pet-insurance.html" class="related-link"><span>🛡️</span>Pet Insurance</a><a href="/tools/vet-cost.html" class="related-link"><span>🏥</span>Vet Cost Estimator</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+function calcBen(){const lbs=+document.getElementById("wt").value;const str=+document.getElementById("str").value;const mg=lbs;const tabs=(mg/str).toFixed(1);document.getElementById("bMain").textContent=mg+" mg per dose";document.getElementById("bSub").textContent=tabs+" × "+str+"mg tablet(s) · Every 8–12 hrs · Max 3x/day";document.getElementById("bGrid").innerHTML=`<div class="result-item"><span class="result-item__val">${mg} mg</span><span class="result-item__label">Per Dose</span></div><div class="result-item"><span class="result-item__val">${tabs}</span><span class="result-item__label">Tablets (${str}mg)</span></div><div class="result-item"><span class="result-item__val">${mg*3} mg</span><span class="result-item__label">Max Daily</span></div>`;showResult("result");}
+</script>
+</body></html>

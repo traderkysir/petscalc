@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cat Food Cost Calculator — Monthly & Annual Budget | PetsCalc</title>
+<meta name="description" content="Calculate monthly and annual cat food costs for wet, dry, or mixed diets.">
+<link rel="canonical" href="https://www.petscalc.com/tools/cat-food-cost.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#cats">Cats</a><span class="bc-sep">›</span><span>Cat Food Cost Calculator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner"><div class="tool-header__badge">🐈 Cat Calculator</div><h1>Cat Food Cost Calculator</h1><p>How much does cat food cost per month and per year? Calculate based on your feeding routine.</p></div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">💰 Calculate Cat Food Costs</div>
+<div class="form-grid">
+<div class="field"><label>Number of Cats</label><input type="number" id="nc" value="1" min="1" max="20"></div>
+<div class="field"><label>Food Type</label><select id="ft" onchange="toggleCatFoodFields()"><option value="dry" selected>Dry food only</option><option value="wet">Wet food only</option><option value="mixed">Mixed</option></select></div>
+<div id="dryFields"><div class="field"><label>Dry Bag Price ($)</label><input type="number" id="bagP" value="25" min="1" step="0.01"></div><div class="field"><label>Bag Size (lbs)</label><input type="number" id="bagSz" value="7" min="1"></div><div class="field"><label>Cups/Day per cat</label><input type="number" id="dCups" value="0.5" min="0.1" step="0.1"></div></div>
+<div id="wetFields" class="hidden"><div class="field"><label>Cans/Day per cat</label><input type="number" id="wCans" value="2" min="0.5" step="0.5"></div><div class="field"><label>Can Price ($)</label><input type="number" id="wPrice" value="1.20" min="0.1" step="0.01"></div></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcCatCost()">Calculate Cost</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Monthly Food Cost</div>
+<div class="result-box__main" id="ccostMain">—</div>
+<div class="result-box__sub" id="ccostSub"></div>
+<div class="results-grid" id="ccostGrid" style="margin-top:16px;"></div>
+</div></div>
+<a href="https://www.chewy.com/b/food-cat-332?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛒 Save 35% on Cat Food Auto-Ship at Chewy</strong>Free shipping on orders over $49. Auto-Ship saves 35%.</div><span class="affiliate-banner__btn">Shop Chewy →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>Saving on Cat Food</h2><p>Auto-ship subscriptions typically save 25–35%. Wet food is more expensive per calorie but helps with hydration. A raw diet costs $3–8/day per cat. Mid-range commercial food runs $1–2/day. Premium brands: $2–4/day.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/cat-feeding.html" class="related-link"><span>🍽️</span>Feeding Calculator</a><a href="/tools/annual-pet-cost.html" class="related-link"><span>📊</span>Annual Pet Cost</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+function toggleCatFoodFields(){const ft=document.getElementById("ft").value;document.getElementById("dryFields").classList.toggle("hidden",ft==="wet");document.getElementById("wetFields").classList.toggle("hidden",ft==="dry");}
+function calcCatCost(){const n=+document.getElementById("nc").value;const ft=document.getElementById("ft").value;let daily=0;if(ft!=="wet"){const bp=+document.getElementById("bagP").value;const bs=+document.getElementById("bagSz").value;const dc=+document.getElementById("dCups").value;const cpd=bs*4;daily+=(bp/(cpd/dc))*n;}if(ft!=="dry"){const wc=+document.getElementById("wCans").value;const wp=+document.getElementById("wPrice").value;daily+=wc*wp*n;}const monthly=daily*30.44;const annual=daily*365;document.getElementById("ccostMain").textContent="$"+monthly.toFixed(2)+"/month";document.getElementById("ccostSub").textContent="$"+daily.toFixed(2)+"/day for "+n+" cat"+(n>1?"s":"");document.getElementById("ccostGrid").innerHTML=`<div class="result-item"><span class="result-item__val">$${daily.toFixed(2)}</span><span class="result-item__label">Per Day</span></div><div class="result-item"><span class="result-item__val">$${monthly.toFixed(2)}</span><span class="result-item__label">Per Month</span></div><div class="result-item"><span class="result-item__val">$${annual.toFixed(0)}</span><span class="result-item__label">Per Year</span></div>`;showResult("result");}
+</script>
+</body></html>

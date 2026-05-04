@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dog Vaccination Schedule — Puppy & Adult Vaccine Timeline | PetsCalc</title>
+<meta name="description" content="Generate a complete dog vaccination schedule based on your puppy's birth date. Core and non-core vaccines included.">
+<link rel="canonical" href="https://www.petscalc.com/tools/dog-vaccination.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#dogs">Dogs</a><span class="bc-sep">›</span><span>Dog Vaccination Schedule Calculator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner"><div class="tool-header__badge">🐕 Dog Calculator</div><h1>Dog Vaccination Schedule Calculator</h1><p>Get a personalized vaccination timeline for your puppy or adult dog based on their date of birth.</p></div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">💉 Generate Vaccine Schedule</div>
+<div class="form-grid">
+<div class="field"><label>Dog's Date of Birth</label><input type="date" id="dob"></div>
+<div class="field"><label>Dog Type</label><select id="dtype"><option value="puppy">Puppy (under 1 year)</option><option value="adult">Adult (unvaccinated)</option><option value="booster">Adult (needs boosters)</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcVax()">Generate Schedule</button><button class="btn btn--secondary" onclick="resetVax()">Reset</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Vaccination Schedule</div>
+<div class="result-box__main" style="font-size:1.25rem;" id="vaxMain">—</div>
+<table class="comparison-table" id="vaxTable" style="margin-top:16px;"></table>
+</div>
+</div>
+<a href="https://www.chewy.com/?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛒 Shop Vet-Recommended Puppy Supplies on Chewy</strong>Free shipping on orders over $49.</div><span class="affiliate-banner__btn">Shop Chewy →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>Core Dog Vaccines</h2><p>Core vaccines recommended for all dogs: DHPP (Distemper, Hepatitis, Parvovirus, Parainfluenza) and Rabies. Non-core vaccines based on lifestyle: Bordetella (kennel cough), Leptospirosis, Lyme disease, Canine influenza. Always consult your vet for a personalized schedule.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/dog-age.html" class="related-link"><span>🐕</span>Dog Age Calculator</a><a href="/tools/puppy-growth.html" class="related-link"><span>📈</span>Puppy Growth</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+document.getElementById("dob").valueAsDate = new Date(Date.now() - 42*86400000);
+function calcVax() {
+  const dob = new Date(document.getElementById("dob").value);
+  if (isNaN(dob)) return;
+  const add = (d,w) => { const dt = new Date(dob.getTime()+(d+w*7)*86400000); return dt.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}); };
+  const vaccines = [
+    ["6–8 weeks","DHPP (1st dose) + Bordetella",add(0,6),"Core"],
+    ["10–12 weeks","DHPP (2nd dose) + Leptospirosis",add(0,10),"Core"],
+    ["14–16 weeks","DHPP (3rd dose) + Rabies",add(0,14),"Core"],
+    ["12–16 months","DHPP booster + Rabies booster",add(0,52),"Core"],
+    ["Every 1–3 years","DHPP booster","Ongoing","Core"],
+    ["Annually","Rabies (per local law)","Annually","Legal requirement"],
+    ["Annually","Bordetella (if boarding/dog parks)","Annually","Non-core"],
+  ];
+  let rows = "<tr><th>Age/Timing</th><th>Vaccine</th><th>Approx. Date</th><th>Type</th></tr>";
+  vaccines.forEach(([age,vax,dt,type]) => { rows += `<tr><td>${age}</td><td><strong>${vax}</strong></td><td class="val-highlight">${dt}</td><td>${type}</td></tr>`; });
+  document.getElementById("vaxTable").innerHTML = rows;
+  document.getElementById("vaxMain").textContent = "Schedule generated ✅";
+  showResult("result");
+}
+function resetVax() { hideResult("result"); }
+</script>
+</body></html>

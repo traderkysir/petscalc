@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cat Litter Box Calculator — How Many Litter Boxes? | PetsCalc</title>
+<meta name="description" content="Calculate the right number of litter boxes for your household using the n+1 rule.">
+<link rel="canonical" href="https://www.petscalc.com/tools/litter-box.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#cats">Cats</a><span class="bc-sep">›</span><span>Litter Box Calculator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner"><div class="tool-header__badge">🐈 Cat Calculator</div><h1>Litter Box Calculator</h1><p>How many litter boxes do you need? The golden rule: always one more box than the number of cats.</p></div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">🪣 Litter Box Requirements</div>
+<div class="form-grid">
+<div class="field"><label>Number of Cats</label><input type="number" id="cats" value="2" min="1" max="20"></div>
+<div class="field"><label>Home Size</label><select id="floors"><option value="1">Single floor</option><option value="2" selected>2 floors</option><option value="3">3+ floors</option></select></div>
+<div class="field"><label>Any Senior Cats (10+)?</label><select id="senior"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcLitter()">Calculate</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Recommended Litter Boxes</div>
+<div class="result-box__main" id="lbMain">—</div>
+<div class="result-box__sub" id="lbSub"></div>
+<div class="results-grid" id="lbGrid" style="margin-top:16px;"></div>
+</div></div>
+<a href="https://www.chewy.com/b/litter-boxes-315?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛒 Shop Cat Litter Boxes on Chewy</strong>Free shipping on orders over $49. Auto-Ship saves 35%.</div><span class="affiliate-banner__btn">Shop Chewy →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>The N+1 Litter Box Rule</h2><p>Veterinarians recommend one litter box per cat, plus one extra. With 2 cats: minimum 3 boxes. This prevents territorial disputes and reduces avoidance issues. Place boxes on each floor of your home, away from feeding areas. Scoop daily; full clean weekly.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/cat-age.html" class="related-link"><span>🐈</span>Cat Age Calculator</a><a href="/tools/annual-pet-cost.html" class="related-link"><span>📊</span>Annual Pet Cost</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+function calcLitter(){const cats=+document.getElementById("cats").value;const floors=+document.getElementById("floors").value;const senior=document.getElementById("senior").value==="yes";const base=cats+1;const withFloors=Math.max(base,floors);const total=senior?withFloors+1:withFloors;document.getElementById("lbMain").textContent=total+" litter boxes";document.getElementById("lbSub").textContent=`${cats} cats + 1 (n+1 rule)${floors>1?" + floor coverage":""}${senior?" + senior accessibility":""}`;document.getElementById("lbGrid").innerHTML=`<div class="result-item"><span class="result-item__val">${cats}</span><span class="result-item__label">Cats</span></div><div class="result-item"><span class="result-item__val">${total}</span><span class="result-item__label">Boxes Needed</span></div><div class="result-item"><span class="result-item__val">${floors}</span><span class="result-item__label">Floors to Cover</span></div>`;showResult("result");}
+</script>
+</body></html>

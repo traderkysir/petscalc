@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aquarium Tank Size Calculator — Gallons & Liters | PetsCalc</title>
+<meta name="description" content="Convert aquarium dimensions to gallons or liters. Find the right tank size for your fish.">
+<link rel="canonical" href="https://www.petscalc.com/tools/tank-size.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#aquarium">Aquarium</a><span class="bc-sep">›</span><span>Aquarium Tank Size Calculator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner"><div class="tool-header__badge">🐠 Aquarium Calculator</div><h1>Aquarium Tank Size Calculator</h1><p>Calculate your aquarium volume in gallons and liters from its dimensions.</p></div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">🐠 Tank Volume Calculator</div>
+<div class="form-grid">
+<div class="field"><label>Length (inches)</label><input type="number" id="len" value="36" min="1"></div>
+<div class="field"><label>Width (inches)</label><input type="number" id="wid" value="18" min="1"></div>
+<div class="field"><label>Height (inches)</label><input type="number" id="ht" value="18" min="1"></div>
+<div class="field"><label>Tank Shape</label><select id="shape"><option value="1.0">Rectangle (standard)</option><option value="0.785">Cylinder/Round</option><option value="0.5">Bow-front</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcTank()">Calculate Volume</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Tank Volume</div>
+<div class="result-box__main" id="tkMain">—</div>
+<div class="result-box__sub" id="tkSub"></div>
+<div class="results-grid" id="tkGrid" style="margin-top:16px;"></div>
+</div></div>
+<a href="https://www.chewy.com/b/aquariums-stands-3613?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛒 Shop Aquarium Tanks & Stands on Chewy</strong>Free shipping on orders over $49.</div><span class="affiliate-banner__btn">Shop Chewy →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>Standard Tank Sizes</h2><p>Common tank sizes: 10 gal (starter), 20 gal (long or high), 29 gal, 55 gal, 75 gal, 90 gal, 125 gal. Bigger tanks are actually easier to maintain — water parameters stay stable longer. For beginners, 20–29 gallons is ideal.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/fish-stocking.html" class="related-link"><span>🐟</span>Fish Stocking</a><a href="/tools/water-change.html" class="related-link"><span>💧</span>Water Change</a><a href="/tools/aquarium-heater.html" class="related-link"><span>🌡️</span>Heater Size</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+function calcTank(){const l=+document.getElementById("len").value;const w=+document.getElementById("wid").value;const h=+document.getElementById("ht").value;const s=+document.getElementById("shape").value;const cubicIn=l*w*h*s;const gal=cubicIn/231;const liters=gal*3.78541;document.getElementById("tkMain").textContent=gal.toFixed(1)+" gallons";document.getElementById("tkSub").textContent=liters.toFixed(1)+" liters · "+cubicIn.toFixed(0)+" cubic inches";document.getElementById("tkGrid").innerHTML=`<div class="result-item"><span class="result-item__val">${gal.toFixed(1)}</span><span class="result-item__label">US Gallons</span></div><div class="result-item"><span class="result-item__val">${liters.toFixed(1)}</span><span class="result-item__label">Liters</span></div><div class="result-item"><span class="result-item__val">${(gal*8.34).toFixed(0)} lbs</span><span class="result-item__label">Water Weight</span></div>`;showResult("result");}
+</script>
+</body></html>

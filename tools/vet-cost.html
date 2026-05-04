@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vet Visit Cost Estimator — Annual Vet Budget Calculator | PetsCalc</title>
+<meta name="description" content="Estimate annual veterinary costs for dogs and cats including checkups, vaccines, dental, and emergencies.">
+<link rel="canonical" href="https://www.petscalc.com/tools/vet-cost.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#general">General</a><span class="bc-sep">›</span><span>Vet Cost Estimator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner"><div class="tool-header__badge">🏥 General Tool</div><h1>Vet Cost Estimator</h1><p>How much does a vet cost per year? Estimate annual vet expenses for your dog or cat.</p></div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">🏥 Annual Vet Cost Estimate</div>
+<div class="form-grid">
+<div class="field"><label>Pet Type</label><select id="vpt"><option value="dog">Dog</option><option value="cat">Cat</option></select></div>
+<div class="field"><label>Age</label><select id="vage"><option value="puppy">Puppy/Kitten (under 1 year)</option><option value="adult" selected>Adult (1–7 years)</option><option value="senior">Senior (7+ years)</option></select></div>
+<div class="field"><label>Breed Size (dogs)</label><select id="vsize"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select></div>
+<div class="field"><label>Include Emergency Fund?</label><select id="emerg"><option value="no">No</option><option value="low">Low ($500 buffer)</option><option value="med" selected>Medium ($1,000 buffer)</option><option value="high">High ($2,500 buffer)</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcVet()">Estimate Costs</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Estimated Annual Vet Costs</div>
+<div class="result-box__main" id="vtMain">—</div>
+<div class="result-box__sub" id="vtSub"></div>
+<table class="comparison-table" id="vtTable" style="margin-top:16px;"></table>
+</div></div>
+<a href="https://www.healthypaws.com/?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner affiliate-banner--insurance" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛡️ Get a Free Pet Insurance Quote</strong>Healthy Paws covers 90% of vet bills with no annual limits.</div><span class="affiliate-banner__btn">Get Free Quote →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>What Vet Costs to Budget For</h2><p>Annual wellness visits run $50–250. Vaccines: $75–200/year. Dental cleaning: $300–700 (needed every 1–3 years). Spay/neuter (one-time): $200–500. Flea/tick/heartworm prevention: $100–300/year. Emergency fund is the most important — 1 in 3 pets has a vet emergency each year.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/pet-insurance.html" class="related-link"><span>🛡️</span>Pet Insurance</a><a href="/tools/annual-pet-cost.html" class="related-link"><span>📊</span>Annual Pet Cost</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+function calcVet(){const pt=document.getElementById("vpt").value;const age=document.getElementById("vage").value;const size=document.getElementById("vsize").value;const emerg=document.getElementById("emerg").value;const items=[];const isDog=pt==="dog";items.push(["Annual Wellness Exam",age==="puppy"?250:age==="senior"?200:150]);items.push(["Vaccines",age==="puppy"?350:age==="senior"?120:100]);if(isDog)items.push(["Heartworm Test + Prevention",180]);items.push(["Flea/Tick Prevention",isDog?150:80]);items.push(["Dental (amortized/year)",size==="large"?250:180]);if(age==="senior")items.push(["Senior Bloodwork",200]);const emergMap={no:0,low:500,med:1000,high:2500};items.push([`Emergency Fund (${emerg})`,emergMap[emerg]]);const total=items.reduce((s,[,v])=>s+v,0);let rows="<tr><th>Item</th><th>Est. Annual Cost</th></tr>";items.forEach(([n,v])=>{rows+=`<tr><td>${n}</td><td class="val-highlight">$${v}</td></tr>`;});rows+=`<tr style="font-weight:700;"><td>TOTAL</td><td style="color:var(--text);">$${total}</td></tr>`;document.getElementById("vtTable").innerHTML=rows;document.getElementById("vtMain").textContent="$"+total.toLocaleString()+"/year";document.getElementById("vtSub").textContent="$"+(total/12).toFixed(0)+"/month · "+items.length+" budget items";showResult("result");}
+</script>
+</body></html>

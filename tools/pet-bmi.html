@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pet Body Condition Score Calculator — Dog & Cat BCS | PetsCalc</title>
+<meta name="description" content="Assess your pet's body condition score (BCS) on the 1–9 scale used by veterinarians.">
+<link rel="canonical" href="https://www.petscalc.com/tools/pet-bmi.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#general">General</a><span class="bc-sep">›</span><span>Pet Body Condition Score (BCS) Calculator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner"><div class="tool-header__badge">🏥 General Tool</div><h1>Pet Body Condition Score (BCS) Calculator</h1><p>Assess your dog or cat's body condition score and get feeding recommendations.</p></div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">⚖️ Body Condition Score Assessment</div>
+<div class="form-grid">
+<div class="field"><label>Pet Type</label><select id="bcspt"><option value="dog">Dog</option><option value="cat">Cat</option></select></div>
+<div class="field"><label>Can you feel ribs?</label><select id="ribs"><option value="1">Ribs very prominent, no fat cover</option><option value="2">Ribs easily felt, minimal fat</option><option value="3" selected>Ribs felt with slight fat cover (ideal)</option><option value="4">Ribs hard to feel, excess fat</option><option value="5">Ribs not palpable under heavy fat</option></select></div>
+<div class="field"><label>Waist visible from above?</label><select id="waist"><option value="1">No waist, rounded or distended</option><option value="2" selected>Slight waist (ideal)</option><option value="3">Obvious waist tuck</option></select></div>
+<div class="field"><label>Abdominal tuck (from side)?</label><select id="tuck"><option value="1">No tuck, pendulous abdomen</option><option value="2" selected>Minimal tuck (ideal)</option><option value="3">Prominent tuck</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcBCS()">Assess Condition</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Body Condition Score</div>
+<div class="result-box__main" id="bcsMain">—</div>
+<div class="result-box__sub" id="bcsSub"></div>
+<div class="results-grid" id="bcsGrid" style="margin-top:16px;"></div>
+</div></div>
+<a href="https://www.healthypaws.com/?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner affiliate-banner--insurance" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛡️ Get a Free Pet Insurance Quote</strong>Healthy Paws covers 90% of vet bills with no annual limits.</div><span class="affiliate-banner__btn">Get Free Quote →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>BCS Scale Explained</h2><p>The 1–9 Body Condition Score scale: 1–3 = Underweight, 4–5 = Ideal, 6–7 = Overweight, 8–9 = Obese. An ideal BCS is 4–5 on the 9-point scale. At ideal weight, ribs are easily felt but not seen, a waist is visible from above, and there's a slight abdominal tuck.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/dog-weight.html" class="related-link"><span>⚖️</span>Dog Ideal Weight</a><a href="/tools/dog-feeding.html" class="related-link"><span>🍽️</span>Dog Feeding</a><a href="/tools/cat-feeding.html" class="related-link"><span>🍽️</span>Cat Feeding</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+function calcBCS(){const ribs=+document.getElementById("ribs").value;const waist=+document.getElementById("waist").value;const tuck=+document.getElementById("tuck").value;const raw=(ribs+waist+tuck)/3;let bcs;if(raw<1.5)bcs=2;else if(raw<2)bcs=3;else if(raw<2.4)bcs=4;else if(raw<2.7)bcs=5;else if(raw<3)bcs=6;else bcs=7;let status,color,rec;if(bcs<=3){status="Underweight";color="var(--primary)";rec="Increase daily calories by 10–20%. Schedule vet visit if BCS is 1–2.";}else if(bcs<=5){status="Ideal ✅";color="var(--green)";rec="Your pet is at a healthy weight. Maintain current diet and exercise.";}else if(bcs<=7){status="Overweight";color="var(--accent)";rec="Reduce calories by 10–20%. Increase exercise. Consult vet for weight loss plan.";}else{status="Obese";color="var(--red)";rec="Schedule vet visit. Medical weight management may be needed.";}document.getElementById("bcsMain").textContent="BCS "+bcs+"/9 — "+status;document.getElementById("bcsMain").style.color=color;document.getElementById("bcsSub").textContent=rec;document.getElementById("bcsGrid").innerHTML=`<div class="result-item"><span class="result-item__val">${bcs}/9</span><span class="result-item__label">BCS Score</span></div><div class="result-item"><span class="result-item__val" style="color:${color}">${status.replace(" ✅","")}</span><span class="result-item__label">Condition</span></div>`;showResult("result");}
+</script>
+</body></html>

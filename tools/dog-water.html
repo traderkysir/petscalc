@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dog Water Intake Calculator | PetsCalc</title>
+<meta name="description" content="How much water should your dog drink daily? Calculate by weight and diet type.">
+<link rel="canonical" href="https://www.petscalc.com/tools/dog-water.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#dogs">Dogs</a><span class="bc-sep">›</span><span>Dog Water Intake Calculator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner"><div class="tool-header__badge">🐕 Dog Calculator</div><h1>Dog Water Intake Calculator</h1><p>Calculate your dog's daily water requirement by weight and diet type.</p></div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">💧 Daily Water Requirement</div>
+<div class="form-grid">
+<div class="field"><label>Weight (lbs)</label><input type="number" id="weight" value="30" min="1" max="200"></div>
+<div class="field"><label>Diet</label><select id="diet"><option value="1.0">Dry kibble only</option><option value="0.6">Mixed wet/dry</option><option value="0.3">Mostly wet food</option></select></div>
+<div class="field"><label>Activity</label><select id="act"><option value="1.0">Normal</option><option value="1.3">Active/hot weather</option><option value="0.8">Sedentary/cool</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcW()">Calculate</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Daily Water Need</div>
+<div class="result-box__main" id="wMain">—</div>
+<div class="result-box__sub" id="wSub"></div>
+<div class="results-grid" id="wGrid" style="margin-top:16px;"></div>
+</div></div>
+<a href="https://www.chewy.com/b/bowls-feeders-1832?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛒 Shop Dog Water Bowls & Fountains on Chewy</strong>Free shipping on orders over $49.</div><span class="affiliate-banner__btn">Shop Chewy →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>Signs of Dehydration</h2><p>Check hydration with the skin tent test: gently pinch skin on neck — it should snap back immediately. Signs: dry gums, sunken eyes, lethargy. If your dog drinks dramatically more or less than normal, consult your vet.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/dog-feeding.html" class="related-link"><span>🍽️</span>Feeding Calculator</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+function calcW(){const lbs=+document.getElementById("weight").value;const diet=+document.getElementById("diet").value;const act=+document.getElementById("act").value;const ml=lbs*0.453592*50*act*diet;const oz=ml/29.5735;document.getElementById("wMain").textContent=Math.round(oz)+" fl oz/day";document.getElementById("wSub").textContent=Math.round(ml)+" mL · "+(oz/8).toFixed(1)+" cups";document.getElementById("wGrid").innerHTML=`<div class="result-item"><span class="result-item__val">${Math.round(oz)}</span><span class="result-item__label">Fl Oz/Day</span></div><div class="result-item"><span class="result-item__val">${Math.round(ml)}</span><span class="result-item__label">mL/Day</span></div><div class="result-item"><span class="result-item__val">${(oz/8).toFixed(1)}</span><span class="result-item__label">Cups/Day</span></div>`;showResult("result");}
+</script>
+</body></html>

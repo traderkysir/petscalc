@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fish Stocking Calculator — How Many Fish Can I Have? | PetsCalc</title>
+<meta name="description" content="Calculate the maximum number of fish for your aquarium using the inch-per-gallon rule and surface area method.">
+<link rel="canonical" href="https://www.petscalc.com/tools/fish-stocking.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#aquarium">Aquarium</a><span class="bc-sep">›</span><span>Fish Stocking Calculator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner"><div class="tool-header__badge">🐠 Aquarium Calculator</div><h1>Fish Stocking Calculator</h1><p>How many fish can you have? Use the inch-per-gallon rule and surface area method to find the safe stocking limit.</p></div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">🐟 Fish Stocking Limit</div>
+<div class="form-grid">
+<div class="field"><label>Tank Size (gallons)</label><input type="number" id="gal" value="29" min="1"></div>
+<div class="field"><label>Average Fish Size (inches)</label><input type="number" id="fishIn" value="2" min="0.5" step="0.5"></div>
+<div class="field"><label>Filter Quality</label><select id="filter"><option value="0.7">Basic/sponge filter</option><option value="1.0" selected>Standard HOB filter</option><option value="1.4">Canister / oversized filter</option></select></div>
+<div class="field"><label>Live Plants?</label><select id="plants"><option value="1.0" selected>No plants</option><option value="1.3">Moderate plants</option><option value="1.6">Heavily planted</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcStocking()">Calculate</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Stocking Recommendation</div>
+<div class="result-box__main" id="stMain">—</div>
+<div class="result-box__sub" id="stSub"></div>
+<div class="results-grid" id="stGrid" style="margin-top:16px;"></div>
+</div></div>
+<a href="https://www.chewy.com/b/filters-media-3617?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛒 Shop Fish Tanks & Filters on Chewy</strong>Free shipping on orders over $49.</div><span class="affiliate-banner__btn">Shop Chewy →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>Fish Stocking Rules Explained</h2><p>The classic "1 inch of fish per gallon" rule is a starting point — not gospel. It assumes small community fish. Large fish, messy fish (goldfish, cichlids), or sensitive species require much more room per fish. Always add fish gradually and test water parameters weekly when stocking.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/tank-size.html" class="related-link"><span>🐠</span>Tank Size Calculator</a><a href="/tools/water-change.html" class="related-link"><span>💧</span>Water Change</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+function calcStocking(){const gal=+document.getElementById("gal").value;const fishIn=+document.getElementById("fishIn").value;const filter=+document.getElementById("filter").value;const plants=+document.getElementById("plants").value;const totalInches=gal*filter*plants;const numFish=Math.floor(totalInches/fishIn);const conservative=Math.floor(numFish*0.7);document.getElementById("stMain").textContent=numFish+" fish ("+fishIn+" inch avg)";document.getElementById("stSub").textContent="Conservative: "+conservative+" fish · "+totalInches.toFixed(0)+" total inches of fish";document.getElementById("stGrid").innerHTML=`<div class="result-item"><span class="result-item__val">${numFish}</span><span class="result-item__label">Max Fish</span></div><div class="result-item"><span class="result-item__val">${conservative}</span><span class="result-item__label">Conservative</span></div><div class="result-item"><span class="result-item__val">${totalInches.toFixed(0)}"</span><span class="result-item__label">Total Fish Inches</span></div>`;showResult("result");}
+</script>
+</body></html>

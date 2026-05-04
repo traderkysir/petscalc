@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cat Pregnancy Calculator — Kitten Due Date | PetsCalc</title>
+<meta name="description" content="Calculate your cat's due date and pregnancy timeline. Feline gestation is 63–67 days.">
+<link rel="canonical" href="https://www.petscalc.com/tools/cat-pregnancy.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#cats">Cats</a><span class="bc-sep">›</span><span>Cat Pregnancy Calculator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner"><div class="tool-header__badge">🐈 Cat Calculator</div><h1>Cat Pregnancy Calculator</h1><p>Calculate your cat's due date and track her pregnancy week by week.</p></div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">🤱 Calculate Kitten Due Date</div>
+<div class="form-grid">
+<div class="field"><label>Mating Date</label><input type="date" id="mating"></div>
+<div class="field"><label>Gestation</label><select id="gest"><option value="63" selected>63 days (average)</option><option value="65">65 days</option><option value="67">67 days</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcCatPreg()">Calculate Due Date</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Expected Due Date</div>
+<div class="result-box__main" id="cpMain">—</div>
+<div class="result-box__sub" id="cpSub"></div>
+<div class="results-grid" id="cpGrid" style="margin-top:16px;"></div>
+</div></div>
+<a href="https://www.chewy.com/b/kitten-shop-1130?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛒 Shop Kitten Supplies on Chewy</strong>Free shipping on orders over $49. Auto-Ship saves 35%.</div><span class="affiliate-banner__btn">Shop Chewy →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>Cat Pregnancy Stages</h2><p>Week 1–2: fertilization and implantation. Week 3: embryos detectable by ultrasound. Week 4–5: kittens develop rapidly. Week 7–8: nipples pink and enlarged, abdomen swells. Week 9: labor begins. Average litter: 3–5 kittens.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/cat-age.html" class="related-link"><span>🐈</span>Cat Age Calculator</a><a href="/tools/litter-box.html" class="related-link"><span>🪣</span>Litter Box Calculator</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+document.getElementById("mating").valueAsDate=new Date();
+function calcCatPreg(){const m=new Date(document.getElementById("mating").value);const d=+document.getElementById("gest").value;const due=new Date(m.getTime()+d*86400000);const today=new Date();today.setHours(0,0,0,0);const daysPreg=Math.floor((today-m)/86400000);const left=Math.max(0,Math.ceil((due-today)/86400000));document.getElementById("cpMain").textContent=due.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});document.getElementById("cpSub").textContent=daysPreg>0?`Week ${Math.floor(daysPreg/7)} · ${left} days remaining`:`Due in ${d} days`;document.getElementById("cpGrid").innerHTML=`<div class="result-item"><span class="result-item__val">${daysPreg>0?Math.floor(daysPreg/7)+"w":"—"}</span><span class="result-item__label">Weeks Pregnant</span></div><div class="result-item"><span class="result-item__val">${left}</span><span class="result-item__label">Days Left</span></div>`;showResult("result");}
+</script>
+</body></html>

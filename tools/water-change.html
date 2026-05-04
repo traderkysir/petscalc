@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aquarium Water Change Calculator — How Much & How Often | PetsCalc</title>
+<meta name="description" content="Calculate exact water change amounts and frequency for a healthy aquarium.">
+<link rel="canonical" href="https://www.petscalc.com/tools/water-change.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#aquarium">Aquarium</a><span class="bc-sep">›</span><span>Aquarium Water Change Calculator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner"><div class="tool-header__badge">🐠 Aquarium Calculator</div><h1>Aquarium Water Change Calculator</h1><p>How much water should you change and how often? Get the right schedule for your tank size and stocking level.</p></div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">💧 Water Change Schedule</div>
+<div class="form-grid">
+<div class="field"><label>Tank Size (gallons)</label><input type="number" id="gal" value="29" min="1"></div>
+<div class="field"><label>Stocking Level</label><select id="stock"><option value="10">Lightly stocked</option><option value="25" selected>Moderately stocked</option><option value="35">Heavily stocked</option></select></div>
+<div class="field"><label>Change Percentage</label><select id="pct"><option value="10">10% (light)</option><option value="25" selected>25% (standard)</option><option value="50">50% (heavy)</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcWC()">Calculate Schedule</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Water Change Recommendation</div>
+<div class="result-box__main" id="wcMain">—</div>
+<div class="result-box__sub" id="wcSub"></div>
+<div class="results-grid" id="wcGrid" style="margin-top:16px;"></div>
+</div></div>
+<a href="https://www.chewy.com/b/water-treatments-3638?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛒 Shop Aquarium Water Conditioners on Chewy</strong>Free shipping on orders over $49.</div><span class="affiliate-banner__btn">Shop Chewy →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>Why Water Changes Matter</h2><p>Regular water changes dilute nitrates, replenish minerals, and reset pH. For most community tanks, 25% weekly is the gold standard. Heavily planted tanks or lightly stocked tanks may only need 10–15% every two weeks. Never change more than 50% at once — sudden parameter swings stress fish.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/tank-size.html" class="related-link"><span>🐠</span>Tank Size</a><a href="/tools/fish-stocking.html" class="related-link"><span>🐟</span>Fish Stocking</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+function calcWC(){const gal=+document.getElementById("gal").value;const stock=+document.getElementById("stock").value;const pct=+document.getElementById("pct").value;const gallonsToChange=gal*(pct/100);const freq=stock<=10?"Every 2 weeks":stock<=25?"Weekly":"Every 3–5 days";document.getElementById("wcMain").textContent=gallonsToChange.toFixed(1)+" gallons";document.getElementById("wcSub").textContent=`${pct}% of ${gal} gal · Recommended: ${freq}`;document.getElementById("wcGrid").innerHTML=`<div class="result-item"><span class="result-item__val">${gallonsToChange.toFixed(1)} gal</span><span class="result-item__label">Per Change</span></div><div class="result-item"><span class="result-item__val">${pct}%</span><span class="result-item__label">Change %</span></div><div class="result-item"><span class="result-item__val">${freq}</span><span class="result-item__label">Frequency</span></div>`;showResult("result");}
+</script>
+</body></html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puppy Growth Calculator — Predict Adult Weight | PetsCalc</title>
+<meta name="description" content="Predict your puppy's adult size from current age and weight using breed-size growth curves.">
+<link rel="canonical" href="https://www.petscalc.com/tools/puppy-growth.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#dogs">Dogs</a><span class="bc-sep">›</span><span>Puppy Growth Calculator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner"><div class="tool-header__badge">🐕 Dog Calculator</div><h1>Puppy Growth Calculator</h1><p>Estimate your puppy's adult weight based on their current weight and age.</p></div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">📈 Predict Adult Size</div>
+<div class="form-grid">
+<div class="field"><label>Current Age (weeks)</label><input type="number" id="aw" value="12" min="4" max="52"></div>
+<div class="field"><label>Current Weight (lbs)</label><input type="number" id="cw" value="10" min="0.5" step="0.5"></div>
+<div class="field"><label>Expected Adult Size</label><select id="sz"><option value="small">Small (under 25 lbs)</option><option value="medium" selected>Medium (25–55 lbs)</option><option value="large">Large (55–100 lbs)</option><option value="giant">Giant (100+ lbs)</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcGrow()">Predict Adult Weight</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Predicted Adult Weight</div>
+<div class="result-box__main" id="gMain">—</div>
+<div class="result-box__sub" id="gSub"></div>
+<div class="results-grid" id="gGrid" style="margin-top:16px;"></div>
+</div></div>
+<a href="https://www.chewy.com/b/puppy-shop-1139?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛒 Shop Puppy Food & Supplies on Chewy</strong>Free shipping on orders over $49.</div><span class="affiliate-banner__btn">Shop Chewy →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>When Do Dogs Stop Growing?</h2><p>Small breeds: 8–12 months. Medium: 12–15 months. Large: 15–18 months. Giant breeds: up to 24 months. Avoid high-impact exercise with large breed puppies until growth plates close.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/dog-age.html" class="related-link"><span>🐕</span>Dog Age Calculator</a><a href="/tools/dog-feeding.html" class="related-link"><span>🍽️</span>Puppy Feeding</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+const GP={small:{8:40,12:50,16:60,24:80,32:93,52:100},medium:{8:30,12:40,16:50,24:70,32:87,52:100},large:{8:22,12:30,16:38,24:56,32:74,52:100},giant:{8:15,12:22,16:28,24:44,32:61,52:90}};
+function calcGrow(){const w=+document.getElementById("aw").value;const cw=+document.getElementById("cw").value;const sz=document.getElementById("sz").value;const t=GP[sz];const ks=Object.keys(t).map(Number).sort((a,b)=>a-b);let pct=100;for(let i=0;i<ks.length-1;i++){if(w>=ks[i]&&w<=ks[i+1]){const f=(w-ks[i])/(ks[i+1]-ks[i]);pct=t[ks[i]]+f*(t[ks[i+1]]-t[ks[i]]);break;}}const aw=cw/(pct/100);document.getElementById("gMain").textContent=aw.toFixed(1)+" lbs (est.)";document.getElementById("gSub").textContent="Range: "+(aw*0.9).toFixed(1)+"–"+(aw*1.1).toFixed(1)+" lbs · "+pct.toFixed(0)+"% grown";document.getElementById("gGrid").innerHTML=`<div class="result-item"><span class="result-item__val">${aw.toFixed(1)} lbs</span><span class="result-item__label">Predicted Adult</span></div><div class="result-item"><span class="result-item__val">${pct.toFixed(0)}%</span><span class="result-item__label">Grown So Far</span></div><div class="result-item"><span class="result-item__val">${(aw-cw).toFixed(1)} lbs</span><span class="result-item__label">Still to Gain</span></div>`;showResult("result");}
+</script>
+</body></html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dog Pregnancy Calculator — Whelping Due Date | PetsCalc</title>
+<meta name="description" content="Calculate your dog's whelping due date from the mating date. Dogs are pregnant for approximately 63 days.">
+<link rel="canonical" href="https://www.petscalc.com/tools/dog-pregnancy.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#dogs">Dogs</a><span class="bc-sep">›</span><span>Dog Pregnancy Calculator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner">
+<div class="tool-header__badge">🐕 Dog Calculator</div>
+<h1>Dog Pregnancy Calculator</h1>
+<p>Calculate your dog's due date (whelping date) from the breeding/mating date. Average canine gestation is 63 days.</p>
+</div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">🤱 Calculate Whelping Date</div>
+<div class="form-grid">
+<div class="field"><label>Mating / Breeding Date</label><input type="date" id="matingDate"></div>
+<div class="field"><label>Gestation Length</label><select id="gestation">
+<option value="61">61 days (short)</option>
+<option value="63" selected>63 days (average)</option>
+<option value="65">65 days (long)</option>
+</select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcDogPreg()">Calculate Due Date</button><button class="btn btn--secondary" onclick="resetPreg()">Reset</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Estimated Whelping Date</div>
+<div class="result-box__main" id="pregMain">—</div>
+<div class="result-box__sub" id="pregSub"></div>
+<div class="results-grid" id="pregGrid" style="margin-top:16px;"></div>
+</div>
+</div>
+<a href="https://www.chewy.com/b/puppy-shop-1139?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛒 Shop Puppy Supplies on Chewy</strong>Free shipping on orders over $49. Auto-Ship saves an extra 35%.</div><span class="affiliate-banner__btn">Shop Chewy →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>Dog Pregnancy Timeline</h2><p>Canine gestation averages 63 days from ovulation. Week 3–4: embryos implant. Week 5: puppies develop features. Week 7–8: puppies visible on X-ray. Week 9: whelping. Signs of impending labor: temperature drop below 99°F, nesting behavior, restlessness.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/dog-vaccination.html" class="related-link"><span>💉</span>Vaccination Schedule</a><a href="/tools/puppy-growth.html" class="related-link"><span>📈</span>Puppy Growth Calculator</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+document.getElementById("matingDate").valueAsDate = new Date();
+function calcDogPreg() {
+  const mating = new Date(document.getElementById("matingDate").value);
+  const days = +document.getElementById("gestation").value;
+  const due = new Date(mating.getTime() + days * 86400000);
+  const today = new Date(); today.setHours(0,0,0,0);
+  const daysPreg = Math.floor((today - mating) / 86400000);
+  const weeksPreg = Math.floor(daysPreg / 7);
+  const daysLeft = Math.max(0, Math.ceil((due - today) / 86400000));
+  document.getElementById("pregMain").textContent = due.toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+  document.getElementById("pregSub").textContent = daysPreg > 0 ? `${weeksPreg} weeks pregnant · ${daysLeft} days remaining` : `Due in ${days} days`;
+  document.getElementById("pregGrid").innerHTML = `
+    <div class="result-item"><span class="result-item__val">${daysPreg > 0 ? weeksPreg+"w" : "—"}</span><span class="result-item__label">Current Week</span></div>
+    <div class="result-item"><span class="result-item__val">${daysLeft}</span><span class="result-item__label">Days Remaining</span></div>
+    <div class="result-item"><span class="result-item__val">${days}</span><span class="result-item__label">Total Gestation</span></div>`;
+  showResult("result");
+}
+function resetPreg() { hideResult("result"); }
+</script>
+</body></html>

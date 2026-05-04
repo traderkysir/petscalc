@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aquarium Heater Size Calculator — Wattage by Tank Size | PetsCalc</title>
+<meta name="description" content="Find the right wattage aquarium heater for your tank size and target temperature.">
+<link rel="canonical" href="https://www.petscalc.com/tools/aquarium-heater.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#aquarium">Aquarium</a><span class="bc-sep">›</span><span>Aquarium Heater Size Calculator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner"><div class="tool-header__badge">🐠 Aquarium Calculator</div><h1>Aquarium Heater Size Calculator</h1><p>What size heater do you need? Calculate required wattage based on tank size and temperature difference.</p></div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">🌡️ Heater Wattage Calculator</div>
+<div class="form-grid">
+<div class="field"><label>Tank Size (gallons)</label><input type="number" id="gal" value="29" min="1"></div>
+<div class="field"><label>Room Temperature (°F)</label><input type="number" id="roomTemp" value="68" min="40" max="90"></div>
+<div class="field"><label>Target Water Temp (°F)</label><input type="number" id="tankTemp" value="78" min="60" max="100"></div>
+<div class="field"><label>Tank Location</label><select id="loc"><option value="1.0" selected>Normal room</option><option value="1.3">Cool basement</option><option value="0.7">Warm room/near heater</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcHeater()">Calculate Wattage</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Recommended Heater Wattage</div>
+<div class="result-box__main" id="htMain">—</div>
+<div class="result-box__sub" id="htSub"></div>
+<div class="results-grid" id="htGrid" style="margin-top:16px;"></div>
+</div></div>
+<a href="https://www.chewy.com/b/heaters-3620?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛒 Shop Aquarium Heaters on Chewy</strong>Free shipping on orders over $49.</div><span class="affiliate-banner__btn">Shop Chewy →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>Aquarium Heater Sizing Guide</h2><p>The general rule is 5 watts per gallon for a 10°F difference. For a 10°F difference: 5W/gal. For a 15°F difference: 6-7W/gal. For a 20°F difference: 8W/gal. Always buy slightly oversized — a heater running at 60-70% capacity lasts longer than one running at 100%.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/tank-size.html" class="related-link"><span>🐠</span>Tank Size</a><a href="/tools/fish-stocking.html" class="related-link"><span>🐟</span>Fish Stocking</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+function calcHeater(){const gal=+document.getElementById("gal").value;const room=+document.getElementById("roomTemp").value;const tank=+document.getElementById("tankTemp").value;const loc=+document.getElementById("loc").value;const diff=Math.max(0,tank-room);const wattsPer=(diff<=10?5:diff<=15?6.5:diff<=20?8:10)*loc;const watts=gal*wattsPer;const recommended=watts<75?75:watts<150?150:watts<200?200:watts<250?250:watts<300?300:500;document.getElementById("htMain").textContent=recommended+"W heater";document.getElementById("htSub").textContent=`${diff}°F rise needed · Calculated: ${watts.toFixed(0)}W`;document.getElementById("htGrid").innerHTML=`<div class="result-item"><span class="result-item__val">${watts.toFixed(0)}W</span><span class="result-item__label">Calculated Need</span></div><div class="result-item"><span class="result-item__val">${recommended}W</span><span class="result-item__label">Buy This Size</span></div><div class="result-item"><span class="result-item__val">${diff}°F</span><span class="result-item__label">Temp Rise</span></div>`;showResult("result");}
+</script>
+</body></html>

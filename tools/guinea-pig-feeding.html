@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guinea Pig Feeding Calculator — Daily Food Portions | PetsCalc</title>
+<meta name="description" content="Calculate daily hay, pellet, and vegetable amounts for your guinea pig by weight.">
+<link rel="canonical" href="https://www.petscalc.com/tools/guinea-pig-feeding.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#smallpets">Small Pets</a><span class="bc-sep">›</span><span>Guinea Pig Feeding Calculator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner"><div class="tool-header__badge">🐹 Small Pet Calculator</div><h1>Guinea Pig Feeding Calculator</h1><p>How much should I feed my guinea pig? Get daily pellet, hay, and vegetable portions by weight.</p></div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">🥦 Guinea Pig Daily Portions</div>
+<div class="info-tip"><span>ℹ️</span><div>Guinea pigs cannot produce their own Vitamin C. Fresh vegetables and pellets must provide it daily — approximately <strong>10–30mg/day</strong>.</div></div>
+<div class="form-grid" style="margin-top:16px;">
+<div class="field"><label>Guinea Pig Weight (lbs)</label><input type="number" id="gpw" value="2.2" min="0.5" max="5" step="0.1"></div>
+<div class="field"><label>Age</label><select id="gpa"><option value="young">Young (under 6 months)</option><option value="adult" selected>Adult (6 months–5 years)</option><option value="senior">Senior (5+ years)</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcGP()">Calculate Portions</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Daily Feeding Plan</div>
+<div class="result-box__main" id="gpMain">—</div>
+<div class="result-box__sub" id="gpSub"></div>
+<div class="results-grid" id="gpGrid" style="margin-top:16px;"></div>
+</div></div>
+<a href="https://www.chewy.com/b/guinea-pigs-3523?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛒 Shop Guinea Pig Food & Supplies on Chewy</strong>Free shipping on orders over $49.</div><span class="affiliate-banner__btn">Shop Chewy →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>Guinea Pig Diet Basics</h2><p>80% of diet should be timothy hay (unlimited). 10–15% fresh vegetables (especially bell peppers, leafy greens for Vitamin C). 5% high-quality pellets. Avoid sugary fruits in excess. Fresh water daily. Never feed iceberg lettuce, onions, or rhubarb.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/rabbit-age.html" class="related-link"><span>🐰</span>Rabbit Age</a><a href="/tools/hamster-age.html" class="related-link"><span>🐹</span>Hamster Age</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+function calcGP(){const lbs=+document.getElementById("gpw").value;const age=document.getElementById("gpa").value;const pellets_g=age==="young"?lbs*12:age==="adult"?lbs*8:lbs*6;const vegs_oz=lbs*0.5;document.getElementById("gpMain").textContent="Hay: Unlimited · "+pellets_g.toFixed(0)+"g pellets";document.getElementById("gpSub").textContent="Plus "+vegs_oz.toFixed(1)+" oz fresh vegetables/day";document.getElementById("gpGrid").innerHTML=`<div class="result-item"><span class="result-item__val">Unlimited</span><span class="result-item__label">Timothy Hay</span></div><div class="result-item"><span class="result-item__val">${pellets_g.toFixed(0)}g</span><span class="result-item__label">Pellets/Day</span></div><div class="result-item"><span class="result-item__val">${vegs_oz.toFixed(1)} oz</span><span class="result-item__label">Veggies/Day</span></div><div class="result-item"><span class="result-item__val">10–30mg</span><span class="result-item__label">Vitamin C Need</span></div>`;showResult("result");}
+</script>
+</body></html>

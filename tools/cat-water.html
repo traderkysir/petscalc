@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cat Water Intake Calculator — Daily Hydration | PetsCalc</title>
+<meta name="description" content="How much water should a cat drink per day? Calculate by weight and diet type.">
+<link rel="canonical" href="https://www.petscalc.com/tools/cat-water.html">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav__inner"><a href="/" class="nav__logo"><div class="nav__logo-icon">🐾</div>Pets<span>Calc</span></a><div class="nav__links"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div><button class="nav__mobile-toggle">☰</button></div><div class="nav__mobile-menu"><a href="/#dogs">🐕 Dogs</a><a href="/#cats">🐈 Cats</a><a href="/#aquarium">🐠 Aquarium</a><a href="/#smallpets">🐹 Small Pets</a><a href="/#general">🏥 General</a></div></nav>
+<div class="breadcrumb"><div class="breadcrumb__inner"><a href="/">Home</a><span class="bc-sep">›</span><a href="/#cats">Cats</a><span class="bc-sep">›</span><span>Cat Water Intake Calculator</span></div></div>
+<div class="tool-header"><div class="tool-header__inner"><div class="tool-header__badge">🐈 Cat Calculator</div><h1>Cat Water Intake Calculator</h1><p>Cats often don't drink enough water. Calculate daily requirements and learn how to increase hydration.</p></div></div>
+<div class="tool-main">
+<div class="ad-slot ad-slot--leaderboard">Advertisement</div>
+<div class="calc-card"><div class="calc-card__title">💧 Daily Water Requirement</div>
+<div class="form-grid">
+<div class="field"><label>Cat Weight (lbs)</label><input type="number" id="wt" value="10" min="1" max="30"></div>
+<div class="field"><label>Diet Type</label><select id="diet"><option value="1.0">Dry food only</option><option value="0.5">Mixed wet/dry</option><option value="0.2">Wet food only</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn btn--primary btn--lg" onclick="calcCatWater()">Calculate</button></div>
+<div class="result-box" id="result">
+<div class="result-box__title">Daily Water Needed</div>
+<div class="result-box__main" id="cwMain">—</div>
+<div class="result-box__sub" id="cwSub"></div>
+<div class="results-grid" id="cwGrid" style="margin-top:16px;"></div>
+</div></div>
+<a href="https://www.chewy.com/b/water-fountains-3289?ref=AFFILIATE_PLACEHOLDER" target="_blank" rel="noopener sponsored" class="affiliate-banner" style="text-decoration:none;display:flex;"><div class="affiliate-banner__text"><strong>🛒 Shop Cat Water Fountains on Chewy</strong>Free shipping on orders over $49. Auto-Ship saves 35%.</div><span class="affiliate-banner__btn">Shop Chewy →</span></a>
+<div class="ad-slot ad-slot--rectangle">Advertisement</div>
+</div>
+<div class="seo-content"><h2>Why Hydration Matters for Cats</h2><p>Cats evolved as desert animals with a low thirst drive — they historically get most moisture from prey. Dry-food-only diets leave many cats chronically mildly dehydrated, contributing to urinary tract disease and kidney problems. Wet food, water fountains, and multiple water sources help.</p></div>
+<div class="related-tools"><div class="related-tools__inner"><h3>Related Tools</h3><div class="related-list"><a href="/tools/cat-feeding.html" class="related-link"><span>🍽️</span>Feeding Calculator</a><a href="/tools/cat-calories.html" class="related-link"><span>🔥</span>Calorie Calculator</a></div></div></div>
+<footer class="footer"><div class="footer__inner"><div class="footer__bottom"><span>© 2025 PetsCalc.com</span><a href="/">← All Tools</a></div></div></footer>
+<script src="/js/common.js"></script>
+<script>
+function calcCatWater(){const kg=+document.getElementById("wt").value*0.453592;const diet=+document.getElementById("diet").value;const ml=kg*44*diet;const oz=ml/29.5735;document.getElementById("cwMain").textContent=Math.round(oz)+" fl oz/day";document.getElementById("cwSub").textContent=Math.round(ml)+" mL from drinking (wet food provides rest)";document.getElementById("cwGrid").innerHTML=`<div class="result-item"><span class="result-item__val">${Math.round(oz)}</span><span class="result-item__label">Fl Oz/Day</span></div><div class="result-item"><span class="result-item__val">${Math.round(ml)}</span><span class="result-item__label">mL/Day</span></div>`;showResult("result");}
+</script>
+</body></html>
